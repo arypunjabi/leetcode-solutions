@@ -1,27 +1,28 @@
 class Solution:
     def minEatingSpeed(self, piles: List[int], h: int) -> int:
-        def simulate(speed):
-            hours = 0
+        minVal = 1
+        maxVal = 0
+
+
+        def simulate(rate):
+            simHrs = 0
             for pile in piles:
-                hours += math.ceil(pile/speed)
-            return hours
+                hrs = math.ceil(pile/rate)
+                simHrs += hrs
+            return simHrs
 
-        L = 1
-        R = 0
-        for pile in piles:
-            R = max(pile, R)
+        for numB in piles:
+            maxVal = max(numB, maxVal)
 
-        res = -1
-        
-        while L <= R:
-            m = (L + R) // 2
-            hour = simulate(m)
+        res = maxVal
 
-            if hour <= h:
-                res = m
-                R = m - 1
-            elif hour > h:
-                L = m + 1
-        
+        while minVal <= maxVal:
+            mid = (minVal + maxVal) // 2
+            simHrs = simulate(mid)
+
+            if simHrs > h:
+                minVal = mid + 1
+            else:
+                maxVal = mid - 1
+                res = mid
         return res
-                
