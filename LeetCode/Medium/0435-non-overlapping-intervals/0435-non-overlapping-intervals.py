@@ -3,20 +3,17 @@ class Solution:
         intervals.sort(key = lambda x:x[0])
         print(intervals)
         
-        temp = []
-        temp.append(intervals[0])
+        temp = intervals[0][1]
         removals = 0
 
         for i in range(1, len(intervals)):
-            if intervals[i][0] < temp[-1][1]:
+            if intervals[i][0] < temp:
                 removals += 1
-                if intervals[i][1] > temp[-1][1]:
-                    print("remove " + str(intervals[i]))
+                if intervals[i][1] > temp:
                     continue
                 else:
-                    print("remove " + str(temp[-1]))
-                    temp[-1] = intervals[i]
+                    temp = intervals[i][1]
             else:
-                temp.append(intervals[i])
+                temp = intervals[i][1]
         
         return removals
