@@ -3,9 +3,11 @@ class Solution:
         if len(nums) == 1:
             return nums[0]
         maxArr = [0] * len(nums)
-        maxArr[0] = nums[0]
-        maxArr[1] = max(nums[0], nums[1])
+        maxArr0 = nums[0]
+        maxArr1 = max(nums[0], nums[1])
 
         for i in range(2, len(nums)):
-            maxArr[i] = max(maxArr[i-2] + nums[i], maxArr[i-1])
-        return maxArr[-1]
+            temp = maxArr1
+            maxArr1 = max(maxArr0 + nums[i], maxArr1)
+            maxArr0 = temp
+        return maxArr1
