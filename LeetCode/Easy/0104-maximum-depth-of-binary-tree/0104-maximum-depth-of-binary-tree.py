@@ -9,19 +9,15 @@ class Solution:
 
         if not root:
             return 0
-        queue = deque()
 
-        queue.append(root)
-        res = 0
-        while queue:
-            res += 1
-            size = len(queue)
+        def dfs(node):
+            if node.left and node.right:
+                return 1 + max(dfs(node.left), dfs(node.right))
+            elif node.left:
+                return 1 + dfs(node.left)
+            elif node.right:
+                return 1 + dfs(node.right)
+            else:
+                return 1
 
-            for i in range(size):
-                node = queue.popleft()
-                if node.left:
-                    queue.append(node.left)
-                if node.right:
-                    queue.append(node.right)
-        
-        return res
+        return dfs(root)
