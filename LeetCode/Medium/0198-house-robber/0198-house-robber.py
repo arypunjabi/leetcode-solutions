@@ -3,12 +3,13 @@ class Solution:
         if len(nums) == 1:
             return nums[0]
         
-        maxArr = [0] * len(nums)
-        maxArr[0] = nums[0]
-        maxArr[1] = max(nums[1], nums[0])
+        prev = nums[0]
+        curr = max(nums[1], nums[0])
 
         for i in range(2, len(nums)):
-            maxArr[i] = max(maxArr[i-1], maxArr[i-2] + nums[i])
+            temp = curr
+            curr = max(curr, prev + nums[i])
+            prev = temp
         
-        return maxArr[-1]
+        return curr
         
