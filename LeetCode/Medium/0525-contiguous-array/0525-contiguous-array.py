@@ -1,18 +1,20 @@
 class Solution:
     def findMaxLength(self, nums: List[int]) -> int:
-        runningSum = 0
-        dic = {}
-        dic[0] = -1
-        res = 0
+        freq = {}
+        runningNet = 0
+        maxSize = 0
+
         for i in range(len(nums)):
             if nums[i] == 0:
-                runningSum -= 1
+                runningNet -= 1
             else:
-                runningSum += 1
+                runningNet += 1
             
-            if runningSum in dic:
-                res = max(res, i-dic[runningSum])
+            if runningNet == 0:
+                maxSize = i + 1
+            elif runningNet in freq:
+                maxSize = max(maxSize, i - freq[runningNet])
             else:
-                dic[runningSum] = i
+                freq[runningNet] = i
         
-        return res
+        return maxSize
