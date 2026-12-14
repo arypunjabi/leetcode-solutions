@@ -4,9 +4,9 @@ class Solution:
         res = [0] * len(temperatures)
 
         for i in range(len(temperatures)):
-            while monoStack and monoStack[-1][0] < temperatures[i]:
+            while monoStack and temperatures[monoStack[-1]] < temperatures[i]:
                 temp = monoStack.pop()
-                res[temp[1]] = i-temp[1]
-            monoStack.append((temperatures[i], i))
+                res[temp] = i-temp
+            monoStack.append(i)
         
         return res
